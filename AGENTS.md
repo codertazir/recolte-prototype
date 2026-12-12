@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Language lives in the URL: Arabic is the default and `?lang=en` selects English (validated in `src/routes/__root.tsx`). Read it with `useLang()` and pass `search={langSearch(lang)}` on every in-app `<Link>`. Why: both languages are server-rendered with the right `lang`/`dir`, with no flash or stored state.
+- All visitor-facing text is bilingual (`{ ar, en }`); shared labels in `src/lib/i18n.ts`, business content (branches, links, menu, photos) in `src/lib/site.ts`. Why: one place to update prices, hours and contact details.
+- Layout uses logical utilities (`ms-`, `ps-`, `text-start`) and `dir="ltr"` on Latin-only fragments (phone numbers, handles, the wordmark). Why: every page must work in RTL and LTR.
+- Photos are CDN assets referenced through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.

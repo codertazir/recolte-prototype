@@ -30,6 +30,12 @@
  */
 
 @theme inline {
+  --font-display: "Cormorant Garamond", "Amiri", ui-serif, Georgia, serif;
+  --font-sans: "Jost", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-sand: var(--sand);
+  --shadow-soft: 0 24px 60px -30px color-mix(in oklab, var(--foreground) 35%, transparent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +79,30 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 0.25rem;
+  /* Recolte: warm ivory paper, ink black type, the dusty blue of the logo, sand from the product photos */
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.21 0.012 265);
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: oklch(0.21 0.012 265);
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: oklch(0.21 0.012 265);
+  --primary: oklch(0.21 0.012 265);
+  --primary-foreground: oklch(0.975 0.008 85);
+  --secondary: oklch(0.93 0.018 75);
+  --secondary-foreground: oklch(0.21 0.012 265);
+  --muted: oklch(0.945 0.012 80);
+  --muted-foreground: oklch(0.46 0.015 265);
+  --accent: oklch(0.87 0.025 250);
+  --accent-foreground: oklch(0.21 0.012 265);
+  --brand: oklch(0.745 0.038 250);
+  --brand-soft: oklch(0.9 0.02 250);
+  --sand: oklch(0.905 0.024 70);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.88 0.012 80);
+  --input: oklch(0.88 0.012 80);
+  --ring: oklch(0.745 0.038 250);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +162,31 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 9rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-muted-foreground);
+}
+
+/* Arabic has no letter-spacing or capitals: keep joined letters intact. */
+[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+  font-size: 0.875rem;
+}
+
+/* Arabic display type (Amiri) has tall ascenders and deep descenders: unlayered so it wins over leading utilities. */
+[dir="rtl"] :is(h1, h2, h3) {
+  line-height: 1.5;
 }
