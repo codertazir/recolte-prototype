@@ -190,3 +190,60 @@
 [dir="rtl"] :is(h1, h2, h3) {
   line-height: 1.5;
 }
+
+/*
+ * Progressive blur behind a sticky bar: full blur under the bar, easing to none over --fade below it.
+ * Stacked layers, each masked a little shorter, so the blur builds up gradually instead of starting at an edge.
+ */
+.fade-blur {
+  --fade: 3.5rem;
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  height: calc(100% + var(--fade));
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--background) 86%, transparent) 0,
+    color-mix(in oklab, var(--background) 72%, transparent) calc(100% - var(--fade)),
+    transparent 100%
+  );
+}
+
+.fade-blur > span {
+  position: absolute;
+  inset: 0;
+}
+
+.fade-blur > span:nth-child(1) {
+  backdrop-filter: blur(1px);
+  mask-image: linear-gradient(to bottom, black calc(100% - var(--fade) * 0.25), transparent 100%);
+}
+
+.fade-blur > span:nth-child(2) {
+  backdrop-filter: blur(2px);
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--fade) * 0.5),
+    transparent calc(100% - var(--fade) * 0.25)
+  );
+}
+
+.fade-blur > span:nth-child(3) {
+  backdrop-filter: blur(4px);
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--fade) * 0.75),
+    transparent calc(100% - var(--fade) * 0.5)
+  );
+}
+
+.fade-blur > span:nth-child(4) {
+  backdrop-filter: blur(8px);
+  mask-image: linear-gradient(
+    to bottom,
+    black calc(100% - var(--fade)),
+    transparent calc(100% - var(--fade) * 0.75)
+  );
+}

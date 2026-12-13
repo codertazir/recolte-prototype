@@ -17,7 +17,9 @@ export const ui = {
   nav: {
     home: { ar: "الرئيسية", en: "Home" },
     menu: { ar: "المنيو", en: "Menu" },
+    gatherings: { ar: "الجمعات", en: "Gatherings" },
     branches: { ar: "الفروع", en: "Branches" },
+    about: { ar: "عن ريكولت", en: "About" },
   },
   order: { ar: "اطلب الآن", en: "Order online" },
   viewMenu: { ar: "تصفّح المنيو", en: "View the menu" },

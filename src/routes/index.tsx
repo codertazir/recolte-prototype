@@ -2,7 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { BranchCard, SocialLinks } from "@/components/site-chrome";
 import { langSearch, ui, useLang } from "@/lib/i18n";
+import { menuPhotos } from "@/lib/menu-photos";
 import { branches, links, photos, signatures } from "@/lib/site";
+
+const explore = [
+  { id: "hot-drip", photo: menuPhotos.hotDripV60Ethiopian, title: { ar: "قهوة مقطرة", en: "Drip coffee" } },
+  { id: "hot-drinks", photo: menuPhotos.hotDrinksCappuccino, title: { ar: "مشروبات ساخنة", en: "Hot drinks" } },
+  { id: "cold-drinks", photo: menuPhotos.coldDrinksHibiscus, title: { ar: "مشروبات باردة", en: "Cold drinks" } },
+  { id: "desserts", photo: menuPhotos.dessertsDolceCake, title: { ar: "الحلى", en: "Desserts" } },
+  { id: "bakery", photo: menuPhotos.bakeryPistachioBerryCrown, title: { ar: "البيكري", en: "Bakery" } },
+  { id: "breakfast", photo: menuPhotos.breakfastTurkeySandwich, title: { ar: "الفطور", en: "Breakfast" } },
+];
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -75,6 +85,25 @@ function Index() {
         </div>
       </section>
 
+      <section className="border-b border-border bg-card">
+        <ul className="mx-auto grid max-w-6xl divide-y divide-border px-5 sm:px-8 md:grid-cols-3 md:divide-x md:divide-y-0 rtl:md:divide-x-reverse">
+          {[
+            ar
+              ? ["فرعان في الجبيل", "الفناتير ومحطة ساسكو"]
+              : ["Two branches in Al Jubail", "Fanateer and SASCO Station"],
+            ar
+              ? ["مفتوح 24 ساعة", "فرع محطة ساسكو، طوال أيام الأسبوع"]
+              : ["Open 24 hours", "SASCO Station branch, 7 days a week"],
+            ar ? ["توصيل إلى بابكم", "اطلبوا عبر هنقرستيشن"] : ["Delivered to your door", "Order through HungerStation"],
+          ].map(([title, text]) => (
+            <li key={title} className="py-6 md:px-8 md:py-8 md:first:ps-0">
+              <p className="font-display text-2xl">{title}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -115,6 +144,36 @@ function Index() {
         </ul>
       </section>
 
+      <section className="border-y border-border bg-secondary/60">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <p className="eyebrow">{ui.nav.menu[lang]}</p>
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl">
+            {ar ? "اختاروا ما يناسب مزاجكم" : "Find what you're in the mood for"}
+          </h2>
+          <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {explore.map((c) => (
+              <li key={c.id}>
+                <Link to="/menu" search={search} hash={c.id} className="group block">
+                  <div className="aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+                    <img
+                      src={c.photo}
+                      alt=""
+                      loading="lazy"
+                      width={800}
+                      height={640}
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="mt-3 text-center text-sm tracking-wide group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-8">
+                    {c.title[lang]}
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section className="bg-brand-soft">
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 sm:px-8 sm:py-28 md:grid-cols-2">
           <div className="aspect-[5/4] overflow-hidden bg-sand shadow-soft">
@@ -147,9 +206,8 @@ function Index() {
                 {ui.order[lang]}
               </a>
               <Link
-                to="/menu"
+                to="/gatherings"
                 search={search}
-                hash="gatherings"
                 className="rounded-full border border-foreground/30 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-background/60"
               >
                 {ar ? "قائمة الجمعات" : "Gatherings menu"}

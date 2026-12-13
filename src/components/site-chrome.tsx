@@ -41,30 +41,41 @@ export function SocialLinks({ className = "" }: { className?: string }) {
   );
 }
 
+const navItems = [
+  { to: "/", label: ui.nav.home, exact: true },
+  { to: "/menu", label: ui.nav.menu, exact: false },
+  { to: "/gatherings", label: ui.nav.gatherings, exact: false },
+  { to: "/branches", label: ui.nav.branches, exact: false },
+  { to: "/about", label: ui.nav.about, exact: false },
+] as const;
+
 export function SiteHeader() {
   const lang = useLang();
   const search = langSearch(lang);
   const navClass =
-    "py-2 text-sm tracking-wide text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline underline-offset-8 decoration-brand decoration-2";
+    "py-2 text-sm tracking-wide whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline underline-offset-8 decoration-brand decoration-2";
+  const navLinks = navItems.map((n) => (
+    <Link
+      key={n.to}
+      to={n.to}
+      search={search}
+      activeOptions={{ exact: n.exact }}
+      className={navClass}
+    >
+      {n.label[lang]}
+    </Link>
+  ));
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-3 sm:px-8">
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
-          <Link to="/" search={search} activeOptions={{ exact: true }} className={navClass}>
-            {ui.nav.home[lang]}
-          </Link>
-          <Link to="/menu" search={search} className={navClass}>
-            {ui.nav.menu[lang]}
-          </Link>
-          <Link to="/branches" search={search} className={navClass}>
-            {ui.nav.branches[lang]}
-          </Link>
+        <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+          {navLinks}
         </nav>
         <Link
           to="."
           search={langSearch(lang === "en" ? "ar" : "en")}
-          className="justify-self-start text-sm text-muted-foreground hover:text-foreground md:hidden"
+          className="justify-self-start text-sm text-muted-foreground hover:text-foreground lg:hidden"
         >
           {ui.switchLang[lang]}
         </Link>
@@ -77,7 +88,7 @@ export function SiteHeader() {
           <Link
             to="."
             search={langSearch(lang === "en" ? "ar" : "en")}
-            className="hidden text-sm text-muted-foreground hover:text-foreground md:inline"
+            className="hidden text-sm text-muted-foreground hover:text-foreground lg:inline"
           >
             {ui.switchLang[lang]}
           </Link>
@@ -93,17 +104,9 @@ export function SiteHeader() {
       </div>
       <nav
         aria-label="Main"
-        className="flex items-center justify-center gap-8 border-t border-border py-1 md:hidden"
+        className="flex items-center gap-4 overflow-x-auto border-t border-border px-4 py-1 [scrollbar-width:none] min-[400px]:justify-center min-[400px]:gap-6 lg:hidden"
       >
-        <Link to="/" search={search} activeOptions={{ exact: true }} className={navClass}>
-          {ui.nav.home[lang]}
-        </Link>
-        <Link to="/menu" search={search} className={navClass}>
-          {ui.nav.menu[lang]}
-        </Link>
-        <Link to="/branches" search={search} className={navClass}>
-          {ui.nav.branches[lang]}
-        </Link>
+        {navLinks}
       </nav>
     </header>
   );
@@ -136,16 +139,23 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-primary-foreground/15">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-primary-foreground/60 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 text-xs text-primary-foreground/60 sm:px-8">
           <p>© {new Date().getFullYear()} Recolte Bakery</p>
-          <div className="flex gap-6">
-            <Link to="/menu" search={search} className="hover:text-primary-foreground">
-              {ui.nav.menu[lang]}
-            </Link>
-            <Link to="/branches" search={search} className="hover:text-primary-foreground">
-              {ui.nav.branches[lang]}
-            </Link>
-          </div>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+            {navItems.map((n) => (
+              <Link key={n.to} to={n.to} search={search} className="hover:text-primary-foreground">
+                {n.label[lang]}
+              </Link>
+            ))}
+            <a
+              href={links.orderOnline}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary-foreground"
+            >
+              {ui.order[lang]}
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

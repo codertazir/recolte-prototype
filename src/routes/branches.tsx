@@ -53,8 +53,8 @@ function BranchesPage() {
             <h2 className="font-display text-4xl">{ar ? "اطلبوا من مكانكم" : "Order from wherever you are"}</h2>
             <p className="mt-4 max-w-md leading-relaxed text-foreground/75">
               {ar
-                ? "تصفّحوا المنيو واطلبوا إلكترونيًا للاستلام أو التوصيل."
-                : "Browse the menu and order online for pickup or delivery."}
+                ? "اطلبوا عبر هنقرستيشن ويصلكم طلبكم إلى باب البيت."
+                : "Order through HungerStation and have it delivered to your door."}
             </p>
             <a
               href={links.orderOnline}

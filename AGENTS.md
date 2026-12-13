@@ -35,3 +35,5 @@ use the editor.
 - All visitor-facing text is bilingual (`{ ar, en }`); shared labels in `src/lib/i18n.ts`, business content (branches, links, menu, photos) in `src/lib/site.ts`. Why: one place to update prices, hours and contact details.
 - Layout uses logical utilities (`ms-`, `ps-`, `text-start`) and `dir="ltr"` on Latin-only fragments (phone numbers, handles, the wordmark). Why: every page must work in RTL and LTR.
 - Photos are CDN assets referenced through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
+- Every menu item has its own photo: pointers in `src/assets/menu/`, mapped in `src/lib/menu-photos.ts` and passed as the 4th argument of `item()` in `src/lib/site.ts`. Why: the menu, gatherings and home pages all render item photos from one list.
+- Main navigation is the `navItems` list in `src/components/site-chrome.tsx` (header and footer both render it). Why: a new page appears everywhere from one edit.
