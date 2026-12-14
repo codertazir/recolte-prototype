@@ -42,7 +42,8 @@ export type Branch = {
   name: Bilingual;
   area: Bilingual;
   address: Bilingual;
-  hours: Bilingual;
+  /** One row per group of days with the same times. */
+  hours: { days: Bilingual; time: Bilingual }[];
   phoneDisplay: string;
   phoneHref: string;
   mapUrl: string;
@@ -54,7 +55,20 @@ export const branches: Branch[] = [
     name: { ar: "فرع الفناتير", en: "Fanateer" },
     area: { ar: "الجبيل الصناعية", en: "Jubail Industrial City" },
     address: { ar: "حي الفناتير، الجبيل 35811", en: "Al Fanateer, Al Jubail 35811" },
-    hours: { ar: "يوميًا · حتى 12:00 منتصف الليل", en: "Open daily · Closes at 12:00 AM" },
+    hours: [
+      {
+        days: { ar: "السبت – الأربعاء", en: "Saturday – Wednesday" },
+        time: { ar: "6:00 ص – 12:00 ص", en: "6:00 AM – 12:00 AM" },
+      },
+      {
+        days: { ar: "الخميس", en: "Thursday" },
+        time: { ar: "6:00 ص – 2:00 ص", en: "6:00 AM – 2:00 AM" },
+      },
+      {
+        days: { ar: "الجمعة", en: "Friday" },
+        time: { ar: "12:30 م – 2:00 ص", en: "12:30 PM – 2:00 AM" },
+      },
+    ],
     phoneDisplay: "054 312 9156",
     phoneHref: "tel:+966543129156",
     mapUrl: "https://maps.app.goo.gl/4UapSayUUGaLUQxd9",
@@ -67,7 +81,12 @@ export const branches: Branch[] = [
       ar: "محطة ساسكو، طريق الظهران – الجبيل السريع، الجبيل 35521",
       en: "SASCO station, Dhahran–Jubail Expressway, Al Jubail 35521",
     },
-    hours: { ar: "24 ساعة · طوال أيام الأسبوع", en: "Open 24 hours · 7 days a week" },
+    hours: [
+      {
+        days: { ar: "كل يوم", en: "Every day" },
+        time: { ar: "مفتوح 24 ساعة", en: "Open 24 hours" },
+      },
+    ],
     phoneDisplay: "9200 00581",
     phoneHref: "tel:920000581",
     mapUrl: "https://maps.app.goo.gl/9hkkEuzCxbPJPboLA",

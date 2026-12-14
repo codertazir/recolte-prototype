@@ -131,7 +131,13 @@ export function SiteFooter() {
           <div key={b.id} className="text-sm">
             <h2 className="font-display text-xl">{b.name[lang]}</h2>
             <p className="mt-3 leading-relaxed text-primary-foreground/70">{b.address[lang]}</p>
-            <p className="mt-1 text-primary-foreground/70">{b.hours[lang]}</p>
+            <ul className="mt-2 grid gap-0.5 text-primary-foreground/70">
+              {b.hours.map((h) => (
+                <li key={h.days.en}>
+                  {h.days[lang]} · {h.time[lang]}
+                </li>
+              ))}
+            </ul>
             <a href={b.phoneHref} dir="ltr" className="mt-3 inline-block hover:text-brand">
               {b.phoneDisplay}
             </a>
@@ -177,7 +183,19 @@ export function BranchCard({ id }: { id: string }) {
         </div>
         <div>
           <dt className="text-muted-foreground">{ui.hours[lang]}</dt>
-          <dd className="mt-1 text-base">{b.hours[lang]}</dd>
+          <dd className="mt-1 text-base">
+            <ul className="grid gap-1">
+              {b.hours.map((h) => (
+                <li
+                  key={h.days.en}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4"
+                >
+                  <span className="min-w-0">{h.days[lang]}</span>
+                  <span className="shrink-0 tabular-nums text-muted-foreground">{h.time[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </dd>
         </div>
         <div>
           <dt className="text-muted-foreground">{ui.phone[lang]}</dt>

@@ -92,7 +92,13 @@ function GatheringsPage() {
             {branches.map((b) => (
               <li key={b.id} className="bg-card p-6">
                 <h3 className="font-display text-2xl">{b.name[lang]}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{b.hours[lang]}</p>
+                <ul className="mt-2 grid gap-0.5 text-sm text-muted-foreground">
+                  {b.hours.map((h) => (
+                    <li key={h.days.en}>
+                      {h.days[lang]} · {h.time[lang]}
+                    </li>
+                  ))}
+                </ul>
                 <a
                   href={b.phoneHref}
                   className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground transition-colors hover:bg-primary/85"

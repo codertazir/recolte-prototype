@@ -135,7 +135,7 @@ function MenuPage() {
           <section
             key={c.id}
             id={c.id}
-            className="scroll-mt-44 border-b border-border py-14 last:border-b-0 lg:scroll-mt-36"
+            className="scroll-mt-8 border-b border-border py-14 last:border-b-0 lg:scroll-mt-0"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h2 className="font-display text-3xl sm:text-4xl">{c.title[lang]}</h2>
