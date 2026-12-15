@@ -43,7 +43,7 @@ export type Branch = {
   area: Bilingual;
   address: Bilingual;
   /** One row per group of days with the same times. */
-  hours: { days: Bilingual; time: Bilingual }[];
+  hours: { days: Bilingual; time?: Bilingual }[];
   phoneDisplay: string;
   phoneHref: string;
   mapUrl: string;
@@ -83,8 +83,7 @@ export const branches: Branch[] = [
     },
     hours: [
       {
-        days: { ar: "كل يوم", en: "Every day" },
-        time: { ar: "مفتوح 24 ساعة", en: "Open 24 hours" },
+        days: { ar: "كل يوم، 24 ساعة", en: "Every day, 24 hours" },
       },
     ],
     phoneDisplay: "9200 00581",

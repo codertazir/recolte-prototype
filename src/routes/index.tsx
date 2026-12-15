@@ -51,9 +51,10 @@ function Index() {
           fetchPriority="high"
           width={1216}
           height={810}
-          className="absolute inset-0 -z-20 size-full object-cover"
+          className="absolute inset-0 -z-30 size-full object-cover"
         />
-        <div className="absolute inset-0 -z-10 bg-linear-to-t from-foreground via-foreground/55 to-foreground/20" />
+        <div className="hero-blur" aria-hidden="true" />
+        <div className="hero-scrim" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-5 pb-16 pt-40 text-background sm:px-8 sm:pb-24">
           <p className="eyebrow text-background/75">
             {ar ? "قهوة مختصة · مخبوزات · الجبيل" : "Specialty coffee · Bakery · Al Jubail"}
@@ -206,8 +207,9 @@ function Index() {
                 {ui.order[lang]}
               </a>
               <Link
-                to="/gatherings"
+                to="/menu"
                 search={search}
+                hash="gatherings"
                 className="rounded-full border border-foreground/30 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-background/60"
               >
                 {ar ? "قائمة الجمعات" : "Gatherings menu"}

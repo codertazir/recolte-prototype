@@ -44,7 +44,6 @@ export function SocialLinks({ className = "" }: { className?: string }) {
 const navItems = [
   { to: "/", label: ui.nav.home, exact: true },
   { to: "/menu", label: ui.nav.menu, exact: false },
-  { to: "/gatherings", label: ui.nav.gatherings, exact: false },
   { to: "/branches", label: ui.nav.branches, exact: false },
   { to: "/about", label: ui.nav.about, exact: false },
 ] as const;
@@ -134,7 +133,8 @@ export function SiteFooter() {
             <ul className="mt-2 grid gap-0.5 text-primary-foreground/70">
               {b.hours.map((h) => (
                 <li key={h.days.en}>
-                  {h.days[lang]} · {h.time[lang]}
+                  {h.days[lang]}
+                  {h.time ? ` · ${h.time[lang]}` : null}
                 </li>
               ))}
             </ul>
@@ -191,7 +191,11 @@ export function BranchCard({ id }: { id: string }) {
                   className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-4"
                 >
                   <span className="min-w-0">{h.days[lang]}</span>
-                  <span className="shrink-0 tabular-nums text-muted-foreground">{h.time[lang]}</span>
+                  {h.time ? (
+                    <span className="shrink-0 tabular-nums text-muted-foreground">
+                      {h.time[lang]}
+                    </span>
+                  ) : null}
                 </li>
               ))}
             </ul>

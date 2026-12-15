@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { BranchCard, SocialLinks } from "@/components/site-chrome";
 import { ui, useLang } from "@/lib/i18n";
-import { branches, links } from "@/lib/site";
+import { branches, links, photos } from "@/lib/site";
 
 export const Route = createFileRoute("/branches")({
   head: () => ({
@@ -40,6 +40,19 @@ function BranchesPage() {
             : "Two branches in Al Jubail: one in Fanateer, and one on the Dhahran–Jubail Expressway that never closes."}
         </p>
       </header>
+
+      <div className="mx-auto max-w-6xl px-5 pb-10 sm:px-8">
+        <div className="aspect-[4/3] overflow-hidden rounded-sm bg-sand shadow-soft sm:aspect-[21/9]">
+          <img
+            src={photos.storefront}
+            alt={ar ? "واجهة ريكولت بيكري" : "Recolte Bakery storefront"}
+            fetchPriority="high"
+            width={1216}
+            height={810}
+            className="size-full object-cover"
+          />
+        </div>
+      </div>
 
       <section className="mx-auto grid max-w-6xl gap-6 px-5 pb-20 sm:px-8 md:grid-cols-2">
         {branches.map((b) => (

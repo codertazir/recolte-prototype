@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { SocialLinks } from "@/components/site-chrome";
 import { langSearch, ui, useLang } from "@/lib/i18n";
 import { menuPhotos } from "@/lib/menu-photos";
-import { photos } from "@/lib/site";
+import { branches, links, photos } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -121,12 +121,73 @@ function AboutPage() {
         </ul>
       </section>
 
-      <section className="mx-auto flex max-w-6xl flex-col items-center px-5 py-20 text-center sm:px-8">
-        <p className="eyebrow">{ui.followUs[lang]}</p>
-        <p dir="ltr" className="mt-4 font-display text-4xl">
-          @recolte.sa
+      <section id="contact" className="mx-auto max-w-6xl scroll-mt-28 px-5 py-20 sm:px-8 sm:py-24">
+        <p className="eyebrow">{ui.contact[lang]}</p>
+        <h2 className="mt-4 font-display text-4xl sm:text-5xl">
+          {ar ? "يسعدنا تواصلكم" : "We'd love to hear from you"}
+        </h2>
+        <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+          {ar
+            ? "اتصلوا بالفرع الأقرب لكم، أو راسلونا عبر حساباتنا في مواقع التواصل."
+            : "Call the branch closest to you, or message us on social media."}
         </p>
-        <SocialLinks className="mt-7" />
+        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          {branches.map((b) => (
+            <li key={b.id} className="flex flex-col border border-border bg-card p-7">
+              <p className="eyebrow">{b.area[lang]}</p>
+              <h3 className="mt-3 font-display text-3xl">{b.name[lang]}</h3>
+              <a href={b.phoneHref} dir="ltr" className="mt-4 self-start text-xl hover:underline">
+                {b.phoneDisplay}
+              </a>
+              <ul className="mt-3 grid gap-0.5 text-sm text-muted-foreground">
+                {b.hours.map((h) => (
+                  <li key={h.days.en}>
+                    {h.days[lang]}
+                    {h.time ? ` · ${h.time[lang]}` : null}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto flex flex-wrap gap-3 pt-7">
+                <a
+                  href={b.phoneHref}
+                  className="rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-colors hover:bg-primary/85"
+                >
+                  {ui.call[lang]}
+                </a>
+                <a
+                  href={b.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-foreground/30 px-6 py-3 text-sm transition-colors hover:bg-accent"
+                >
+                  {ui.directions[lang]}
+                </a>
+              </div>
+            </li>
+          ))}
+          <li className="flex flex-col bg-brand-soft p-7">
+            <p className="eyebrow text-foreground/70">{ui.followUs[lang]}</p>
+            <p dir="ltr" className="mt-3 font-display text-3xl">
+              @recolte.sa
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-foreground/75">
+              {ar
+                ? "إنستغرام، تيك توك وسناب شات — وللتوصيل اطلبوا عبر هنقرستيشن."
+                : "Instagram, TikTok and Snapchat — and for delivery, order through HungerStation."}
+            </p>
+            <SocialLinks className="mt-5" />
+            <div className="mt-auto pt-7">
+              <a
+                href={links.orderOnline}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded-full bg-primary px-6 py-3 text-sm text-primary-foreground transition-colors hover:bg-primary/85"
+              >
+                {ui.order[lang]}
+              </a>
+            </div>
+          </li>
+        </ul>
       </section>
     </main>
   );

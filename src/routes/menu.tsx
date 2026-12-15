@@ -106,7 +106,7 @@ function MenuPage() {
         </div>
         <ul
           ref={listRef}
-          className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8"
+          className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 pb-3 pt-6 [scrollbar-width:none] sm:px-8"
         >
           {menu.map((c) => {
             const selected = c.id === active;

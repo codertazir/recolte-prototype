@@ -17,7 +17,6 @@ export const ui = {
   nav: {
     home: { ar: "الرئيسية", en: "Home" },
     menu: { ar: "المنيو", en: "Menu" },
-    gatherings: { ar: "الجمعات", en: "Gatherings" },
     branches: { ar: "الفروع", en: "Branches" },
     about: { ar: "عن ريكولت", en: "About" },
   },
@@ -32,4 +31,5 @@ export const ui = {
   hours: { ar: "ساعات العمل", en: "Hours" },
   phone: { ar: "الهاتف", en: "Phone" },
   address: { ar: "العنوان", en: "Address" },
+  contact: { ar: "تواصل معنا", en: "Contact us" },
 } satisfies Record<string, Bilingual | Record<string, Bilingual>>;

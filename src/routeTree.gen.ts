@@ -12,7 +12,6 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BranchesRouteImport } from './routes/branches'
-import { Route as GatheringsRouteImport } from './routes/gatherings'
 import { Route as MenuRouteImport } from './routes/menu'
 
 const IndexRoute = IndexRouteImport.update({
@@ -30,11 +29,6 @@ const BranchesRoute = BranchesRouteImport.update({
   path: '/branches',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GatheringsRoute = GatheringsRouteImport.update({
-  id: '/gatherings',
-  path: '/gatherings',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const MenuRoute = MenuRouteImport.update({
   id: '/menu',
   path: '/menu',
@@ -45,14 +39,12 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
-  '/gatherings': typeof GatheringsRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
-  '/gatherings': typeof GatheringsRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRoutesById {
@@ -60,22 +52,20 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/branches': typeof BranchesRoute
-  '/gatherings': typeof GatheringsRoute
   '/menu': typeof MenuRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/branches' | '/gatherings' | '/menu'
+  fullPaths: '/' | '/about' | '/branches' | '/menu'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/branches' | '/gatherings' | '/menu'
-  id: '__root__' | '/' | '/about' | '/branches' | '/gatherings' | '/menu'
+  to: '/' | '/about' | '/branches' | '/menu'
+  id: '__root__' | '/' | '/about' | '/branches' | '/menu'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   BranchesRoute: typeof BranchesRoute
-  GatheringsRoute: typeof GatheringsRoute
   MenuRoute: typeof MenuRoute
 }
 
@@ -102,13 +92,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BranchesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/gatherings': {
-      id: '/gatherings'
-      path: '/gatherings'
-      fullPath: '/gatherings'
-      preLoaderRoute: typeof GatheringsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/menu': {
       id: '/menu'
       path: '/menu'
@@ -123,7 +106,6 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   BranchesRoute: BranchesRoute,
-  GatheringsRoute: GatheringsRoute,
   MenuRoute: MenuRoute,
 }
 export const routeTree = rootRouteImport
