@@ -37,3 +37,4 @@ use the editor.
 - Photos are CDN assets referenced through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
 - Every menu item has its own photo: pointers in `src/assets/menu/`, mapped in `src/lib/menu-photos.ts` and passed as the 4th argument of `item()` in `src/lib/site.ts`. Why: the menu, gatherings and home pages all render item photos from one list.
 - Main navigation is the `navItems` list in `src/components/site-chrome.tsx` (header and footer both render it). Why: a new page appears everywhere from one edit.
+- The home page spotlight card renders the single `spotlight` object in `src/lib/site.ts`; the home menu preview picks its items from `menu` by category and name. Why: featured items change without touching page markup.

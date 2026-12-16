@@ -222,11 +222,14 @@ export const menu: MenuCategory[] = [
   },
 ];
 
-export const signatures: { name: Bilingual; price: number; photo: string }[] = [
-  { name: { ar: "ريكولت لاتيه", en: "Recolte Latte" }, price: 24, photo: photos.recolteLatte },
-  { name: { ar: "كرواسون لوز", en: "Almond Croissant" }, price: 18, photo: photos.almondCroissant },
-  { name: { ar: "ريكولت كيك", en: "Recolte Cake" }, price: 28, photo: photos.recolteCake },
-  { name: { ar: "بيكان فرنش توست", en: "Pecan French Toast" }, price: 30, photo: photos.frenchToast },
-  { name: { ar: "ماتشا", en: "Matcha" }, price: 23, photo: photos.matcha },
-  { name: { ar: "ساندويش الحلوم", en: "Halloumi Sandwich" }, price: 21, photo: photos.halloumi },
-];
+/** The one item featured in the home page spotlight card. */
+export const spotlight = {
+  categoryId: "desserts",
+  name: { ar: "ريكولت كيك", en: "Recolte Cake" },
+  text: {
+    ar: "الكيكة التي تحمل اسمنا — توقيع ريكولت في كل قطعة.",
+    en: "The cake that carries our name — the house signature in every slice.",
+  },
+  price: 28,
+  photo: photos.recolteCake,
+} satisfies { categoryId: string; name: Bilingual; text: Bilingual; price: number; photo: string };

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 
 import { ui, useLang } from "@/lib/i18n";
-import { links, menu } from "@/lib/site";
+import { menu } from "@/lib/site";
 
 export const Route = createFileRoute("/menu")({
   head: () => ({
@@ -83,20 +83,12 @@ function MenuPage() {
             ? "الأسعار بالريال السعودي. للتوصيل اطلبوا عبر هنقرستيشن."
             : "Prices are in Saudi riyals. For delivery, order through HungerStation."}
         </p>
-        <a
-          href={links.orderOnline}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-7 inline-block rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
-        >
-          {ui.order[lang]}
-        </a>
       </header>
 
       <nav
         ref={navRef}
         aria-label={ar ? "أقسام المنيو" : "Menu sections"}
-        className="sticky top-[6.5rem] z-30 lg:top-[4.25rem]"
+        className="sticky top-[4.25rem] z-30"
       >
         <div className="fade-blur" aria-hidden="true">
           <span />
@@ -135,7 +127,7 @@ function MenuPage() {
           <section
             key={c.id}
             id={c.id}
-            className="scroll-mt-8 border-b border-border py-14 last:border-b-0 lg:scroll-mt-0"
+            className="border-b border-border py-14 last:border-b-0"
           >
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h2 className="font-display text-3xl sm:text-4xl">{c.title[lang]}</h2>

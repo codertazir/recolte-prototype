@@ -2,17 +2,27 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { BranchCard, SocialLinks } from "@/components/site-chrome";
 import { langSearch, ui, useLang } from "@/lib/i18n";
-import { menuPhotos } from "@/lib/menu-photos";
-import { branches, links, photos, signatures } from "@/lib/site";
+import { branches, links, menu, photos, spotlight } from "@/lib/site";
 
-const explore = [
-  { id: "hot-drip", photo: menuPhotos.hotDripV60Ethiopian, title: { ar: "قهوة مقطرة", en: "Drip coffee" } },
-  { id: "hot-drinks", photo: menuPhotos.hotDrinksCappuccino, title: { ar: "مشروبات ساخنة", en: "Hot drinks" } },
-  { id: "cold-drinks", photo: menuPhotos.coldDrinksHibiscus, title: { ar: "مشروبات باردة", en: "Cold drinks" } },
-  { id: "desserts", photo: menuPhotos.dessertsDolceCake, title: { ar: "الحلى", en: "Desserts" } },
-  { id: "bakery", photo: menuPhotos.bakeryPistachioBerryCrown, title: { ar: "البيكري", en: "Bakery" } },
-  { id: "breakfast", photo: menuPhotos.breakfastTurkeySandwich, title: { ar: "الفطور", en: "Breakfast" } },
+// Three rows on every screen: 2, 3 or 4 across, so the first 6, 9 or 12 are shown.
+const previewPicks: [string, string][] = [
+  ["hot-drinks", "Spanish Latte"],
+  ["bakery", "Almond Croissant"],
+  ["cold-drinks", "Recolte Latte"],
+  ["hot-drip", "V60 Ethiopian"],
+  ["breakfast", "Truffle Egg Brioche"],
+  ["desserts", "Pecan French Toast"],
+  ["cold-drinks", "Hibiscus"],
+  ["bakery", "Pistachio Berry Crown"],
+  ["hot-drinks", "Cappuccino"],
+  ["desserts", "Dolce Cake"],
+  ["breakfast", "Halloumi Sandwich"],
+  ["cold-drinks", "Matcha"],
 ];
+const preview = previewPicks.flatMap(([id, en]) => {
+  const found = menu.find((c) => c.id === id)?.items.find((i) => i.name.en === en);
+  return found ? [found] : [];
+});
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -106,72 +116,100 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="eyebrow">{ar ? "الأكثر طلبًا" : "House favourites"}</p>
-            <h2 className="mt-4 font-display text-4xl sm:text-5xl">
-              {ar ? "من الفرن وبار القهوة" : "From the oven and the bar"}
-            </h2>
+        <article className="grid overflow-hidden border border-border bg-card shadow-soft md:grid-cols-2">
+          <div className="relative aspect-[5/4] bg-sand md:aspect-auto md:min-h-[28rem]">
+            <img
+              src={spotlight.photo}
+              alt={spotlight.name[lang]}
+              loading="lazy"
+              width={1000}
+              height={800}
+              className="size-full object-cover md:absolute md:inset-0"
+            />
           </div>
-          <Link
-            to="/menu"
-            search={search}
-            className="text-sm underline decoration-brand decoration-2 underline-offset-8 hover:text-muted-foreground"
-          >
-            {ar ? "المنيو كاملًا" : "See the full menu"}
-          </Link>
-        </div>
-        <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3">
-          {signatures.map((s) => (
-            <li key={s.name.en}>
-              <div className="aspect-[5/4] overflow-hidden bg-sand">
-                <img
-                  src={s.photo}
-                  alt={s.name[lang]}
-                  loading="lazy"
-                  width={1000}
-                  height={800}
-                  className="size-full object-cover transition-transform duration-700 hover:scale-105"
-                />
-              </div>
-              <div className="mt-4 flex items-baseline justify-between gap-3">
-                <h3 className="min-w-0 font-display text-xl sm:text-2xl">{s.name[lang]}</h3>
-                <p className="shrink-0 text-sm text-muted-foreground">
-                  {s.price} {ui.currency[lang]}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
+          <div className="flex flex-col justify-center p-8 sm:p-12 lg:p-16">
+            <p className="flex items-center gap-2 self-start rounded-full bg-brand-soft px-4 py-1.5 text-xs font-medium tracking-wide">
+              <span className="size-1.5 rounded-full bg-foreground" aria-hidden="true" />
+              {ar ? "تحت الأضواء" : "In the spotlight"}
+            </p>
+            <h2 className="mt-6 font-display text-5xl sm:text-6xl">{spotlight.name[lang]}</h2>
+            <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+              {spotlight.text[lang]}
+            </p>
+            <p className="mt-6 font-display text-4xl tabular-nums">
+              {spotlight.price}{" "}
+              <span className="font-sans text-sm text-muted-foreground">{ui.currency[lang]}</span>
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={links.orderOnline}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+              >
+                {ui.order[lang]}
+              </a>
+              <Link
+                to="/menu"
+                search={search}
+                hash={spotlight.categoryId}
+                className="rounded-full border border-foreground/30 px-7 py-3.5 text-sm font-medium transition-colors hover:bg-accent"
+              >
+                {ar ? "شاهدوه في المنيو" : "See it on the menu"}
+              </Link>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section className="border-y border-border bg-secondary/60">
+      <section className="border-y border-border bg-secondary">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
           <p className="eyebrow">{ui.nav.menu[lang]}</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">
             {ar ? "اختاروا ما يناسب مزاجكم" : "Find what you're in the mood for"}
           </h2>
-          <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {explore.map((c) => (
-              <li key={c.id}>
-                <Link to="/menu" search={search} hash={c.id} className="group block">
-                  <div className="aspect-[4/5] overflow-hidden rounded-sm bg-sand">
+          <div className="relative mt-12">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-14 lg:grid-cols-4">
+              {preview.map((it, i) => (
+                <li
+                  key={it.name.en}
+                  className={i >= 9 ? "hidden lg:block" : i >= 6 ? "hidden sm:block" : undefined}
+                >
+                  <div className="aspect-[5/4] overflow-hidden rounded-sm bg-sand">
                     <img
-                      src={c.photo}
-                      alt=""
+                      src={it.photo}
+                      alt={it.name[lang]}
                       loading="lazy"
                       width={800}
                       height={640}
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="size-full object-cover"
                     />
                   </div>
-                  <p className="mt-3 text-center text-sm tracking-wide group-hover:underline group-hover:decoration-brand group-hover:decoration-2 group-hover:underline-offset-8">
-                    {c.title[lang]}
+                  <h3 className="mt-3 truncate text-base sm:text-lg">{it.name[lang]}</h3>
+                  <p className="mt-1 text-sm tabular-nums text-muted-foreground">
+                    <span className="font-medium text-foreground">{it.price}</span>{" "}
+                    {ui.currency[lang]}
                   </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
+            <div className="menu-veil" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="absolute inset-x-0 bottom-0 flex h-1/3 items-center justify-center">
+              <Link
+                to="/menu"
+                search={search}
+                className="rounded-full bg-primary px-8 py-4 text-sm font-medium text-primary-foreground shadow-soft transition-colors hover:bg-primary/85"
+              >
+                {ui.fullMenu[lang]}
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 

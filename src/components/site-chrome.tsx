@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { siInstagram, siSnapchat, siTiktok } from "simple-icons";
 
 import { langSearch, ui, useLang } from "@/lib/i18n";
@@ -51,42 +52,62 @@ const navItems = [
 export function SiteHeader() {
   const lang = useLang();
   const search = langSearch(lang);
+  const otherLang = langSearch(lang === "en" ? "ar" : "en");
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const navClass =
     "py-2 text-sm tracking-wide whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-foreground data-[status=active]:underline underline-offset-8 decoration-brand decoration-2";
-  const navLinks = navItems.map((n) => (
-    <Link
-      key={n.to}
-      to={n.to}
-      search={search}
-      activeOptions={{ exact: n.exact }}
-      className={navClass}
-    >
-      {n.label[lang]}
-    </Link>
-  ));
+  const line = "absolute inset-x-0 h-[1.5px] rounded-full bg-current transition duration-300 motion-reduce:transition-none";
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 py-3 sm:px-8">
         <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
-          {navLinks}
+          {navItems.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              search={search}
+              activeOptions={{ exact: n.exact }}
+              className={navClass}
+            >
+              {n.label[lang]}
+            </Link>
+          ))}
         </nav>
         <Link
           to="."
-          search={langSearch(lang === "en" ? "ar" : "en")}
-          className="justify-self-start text-sm text-muted-foreground hover:text-foreground lg:hidden"
+          search={otherLang}
+          onClick={close}
+          className="justify-self-start rounded-full border border-foreground/25 px-4 py-2 text-sm transition-colors hover:bg-accent lg:hidden"
         >
           {ui.switchLang[lang]}
         </Link>
 
-        <Link to="/" search={search} aria-label="Recolte Bakery" className="justify-self-center">
+        <Link
+          to="/"
+          search={search}
+          onClick={close}
+          aria-label="Recolte Bakery"
+          className="justify-self-center"
+        >
           <Wordmark />
         </Link>
 
         <div className="flex items-center justify-end gap-5">
           <Link
             to="."
-            search={langSearch(lang === "en" ? "ar" : "en")}
+            search={otherLang}
             className="hidden text-sm text-muted-foreground hover:text-foreground lg:inline"
           >
             {ui.switchLang[lang]}
@@ -95,18 +116,67 @@ export function SiteHeader() {
             href={links.orderOnline}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition-colors hover:bg-primary/85 sm:px-5 sm:text-sm"
+            className="hidden rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 lg:inline-block"
           >
             {ui.order[lang]}
           </a>
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? ui.closeNav[lang] : ui.openNav[lang]}
+            onClick={() => setOpen((o) => !o)}
+            className={`flex size-11 items-center justify-center rounded-full border transition-colors duration-300 lg:hidden ${
+              open
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-foreground/25 hover:bg-accent"
+            }`}
+          >
+            <span className="relative block h-3 w-[1.125rem]" aria-hidden="true">
+              <span className={`${line} top-0 ${open ? "translate-y-[5.25px] rotate-45" : ""}`} />
+              <span className={`${line} top-[5.25px] ${open ? "opacity-0" : ""}`} />
+              <span
+                className={`${line} bottom-0 ${open ? "-translate-y-[5.25px] -rotate-45" : ""}`}
+              />
+            </span>
+          </button>
         </div>
       </div>
-      <nav
-        aria-label="Main"
-        className="flex items-center gap-4 overflow-x-auto border-t border-border px-4 py-1 [scrollbar-width:none] min-[400px]:justify-center min-[400px]:gap-6 lg:hidden"
+
+      <div
+        id="mobile-nav"
+        inert={!open}
+        className={`absolute inset-x-0 top-full border-b border-border bg-background shadow-soft transition-[opacity,translate,visibility] duration-300 ease-out motion-reduce:transition-none lg:hidden ${
+          open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+        }`}
       >
-        {navLinks}
-      </nav>
+        <nav aria-label="Main" className="mx-auto max-w-6xl px-5 pb-6 pt-2 sm:px-8">
+          <ul>
+            {navItems.map((n) => (
+              <li key={n.to} className="border-b border-border">
+                <Link
+                  to={n.to}
+                  search={search}
+                  activeOptions={{ exact: n.exact }}
+                  onClick={close}
+                  className="block py-4 font-display text-2xl decoration-brand decoration-2 underline-offset-8 data-[status=active]:underline"
+                >
+                  {n.label[lang]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={links.orderOnline}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+            className="mt-6 block rounded-full bg-primary px-7 py-3.5 text-center text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+          >
+            {ui.order[lang]}
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

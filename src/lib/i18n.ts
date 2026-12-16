@@ -32,4 +32,7 @@ export const ui = {
   phone: { ar: "الهاتف", en: "Phone" },
   address: { ar: "العنوان", en: "Address" },
   contact: { ar: "تواصل معنا", en: "Contact us" },
+  fullMenu: { ar: "تصفّح المنيو كاملًا", en: "Explore the full menu" },
+  openNav: { ar: "فتح قائمة التنقل", en: "Open navigation" },
+  closeNav: { ar: "إغلاق قائمة التنقل", en: "Close navigation" },
 } satisfies Record<string, Bilingual | Record<string, Bilingual>>;
