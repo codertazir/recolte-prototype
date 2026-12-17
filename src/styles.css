@@ -273,8 +273,8 @@
 }
 
 /*
- * Home menu preview: a veil over the lower half of the grid. The blur builds up in stacked layers from
- * nothing at its top edge (the middle of the second row) to full strength over the third row.
+ * Home menu preview: a veil over the second (last) row of the grid. The blur builds up in stacked layers
+ * from nothing at the top of that row to full strength over its lower half.
  */
 .menu-veil {
   position: absolute;

@@ -4,7 +4,7 @@ import { BranchCard, SocialLinks } from "@/components/site-chrome";
 import { langSearch, ui, useLang } from "@/lib/i18n";
 import { branches, links, menu, photos, spotlight } from "@/lib/site";
 
-// Three rows on every screen: 2, 3 or 4 across, so the first 6, 9 or 12 are shown.
+// Two rows on every screen: 2, 3 or 4 across, so the first 4, 6 or 8 are shown.
 const previewPicks: [string, string][] = [
   ["hot-drinks", "Spanish Latte"],
   ["bakery", "Almond Croissant"],
@@ -14,10 +14,6 @@ const previewPicks: [string, string][] = [
   ["desserts", "Pecan French Toast"],
   ["cold-drinks", "Hibiscus"],
   ["bakery", "Pistachio Berry Crown"],
-  ["hot-drinks", "Cappuccino"],
-  ["desserts", "Dolce Cake"],
-  ["breakfast", "Halloumi Sandwich"],
-  ["cold-drinks", "Matcha"],
 ];
 const preview = previewPicks.flatMap(([id, en]) => {
   const found = menu.find((c) => c.id === id)?.items.find((i) => i.name.en === en);
@@ -173,7 +169,7 @@ function Index() {
               {preview.map((it, i) => (
                 <li
                   key={it.name.en}
-                  className={i >= 9 ? "hidden lg:block" : i >= 6 ? "hidden sm:block" : undefined}
+                  className={i >= 6 ? "hidden lg:block" : i >= 4 ? "hidden sm:block" : undefined}
                 >
                   <div className="aspect-[5/4] overflow-hidden rounded-sm bg-sand">
                     <img
@@ -200,7 +196,7 @@ function Index() {
               <span />
               <span />
             </div>
-            <div className="absolute inset-x-0 bottom-0 flex h-1/3 items-center justify-center">
+            <div className="absolute inset-x-0 bottom-0 flex h-1/2 items-center justify-center">
               <Link
                 to="/menu"
                 search={search}
