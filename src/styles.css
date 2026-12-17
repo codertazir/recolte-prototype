@@ -273,20 +273,20 @@
 }
 
 /*
- * Home menu preview: a veil over the second (last) row of the grid. The blur builds up in stacked layers
- * from nothing at the top of that row to full strength over its lower half.
+ * Home menu preview: a veil over the second (last) row of the grid. The blur builds up slowly in stacked
+ * layers across the whole row, from nothing at its top to full strength at its foot, where the button sits.
  */
 .menu-veil {
   position: absolute;
   inset-inline: -1.25rem;
-  bottom: -1.5rem;
-  height: calc(50% + 1.5rem);
+  bottom: -2.5rem;
+  height: calc(50% + 2.5rem);
   pointer-events: none;
   background: linear-gradient(
     to bottom,
     transparent 0,
-    color-mix(in oklab, var(--secondary) 15%, transparent) 40%,
-    color-mix(in oklab, var(--secondary) 35%, transparent) 100%
+    color-mix(in oklab, var(--secondary) 12%, transparent) 45%,
+    color-mix(in oklab, var(--secondary) 55%, transparent) 100%
   );
 }
 
@@ -297,25 +297,25 @@
 
 .menu-veil > span:nth-child(1) {
   backdrop-filter: blur(1px);
-  mask-image: linear-gradient(to bottom, transparent 0, black 12%);
+  mask-image: linear-gradient(to bottom, transparent 5%, black 30%);
 }
 
 .menu-veil > span:nth-child(2) {
   backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, transparent 8%, black 22%);
+  mask-image: linear-gradient(to bottom, transparent 25%, black 50%);
 }
 
 .menu-veil > span:nth-child(3) {
-  backdrop-filter: blur(4px);
-  mask-image: linear-gradient(to bottom, transparent 16%, black 32%);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, transparent 42%, black 66%);
 }
 
 .menu-veil > span:nth-child(4) {
-  backdrop-filter: blur(8px);
-  mask-image: linear-gradient(to bottom, transparent 24%, black 42%);
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(to bottom, transparent 58%, black 82%);
 }
 
 .menu-veil > span:nth-child(5) {
   backdrop-filter: blur(12px);
-  mask-image: linear-gradient(to bottom, transparent 32%, black 52%);
+  mask-image: linear-gradient(to bottom, transparent 72%, black 95%);
 }
