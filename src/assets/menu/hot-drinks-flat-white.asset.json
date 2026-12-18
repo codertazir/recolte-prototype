@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "3e8328c4-0011-4189-9897-bd40922f0f72",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/3e8328c4-0011-4189-9897-bd40922f0f72/hot-drinks-flat-white.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/3e8328c4-0011-4189-9897-bd40922f0f72/hot-drinks-flat-white.webp",
-  "original_filename": "hot-drinks-flat-white.webp",
-  "size": 7724,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:02:52Z"
+  "created_at": "2026-12-13T14:02:52Z",
+  "original_filename": "hot-drinks-flat-white.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/3e8328c4-0011-4189-9897-bd40922f0f72/hot-drinks-flat-white.webp",
+  "size": 7724,
+  "url": "/__l5e/assets-v1/3e8328c4-0011-4189-9897-bd40922f0f72/hot-drinks-flat-white.webp",
+  "version": 1
 }

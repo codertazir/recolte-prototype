@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "f2d8231f-1206-4bdb-9311-56882463f2ce",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/f2d8231f-1206-4bdb-9311-56882463f2ce/bakery-almond-croissant.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/f2d8231f-1206-4bdb-9311-56882463f2ce/bakery-almond-croissant.webp",
-  "original_filename": "bakery-almond-croissant.webp",
-  "size": 18286,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:03:00Z"
+  "created_at": "2026-12-13T14:03:00Z",
+  "original_filename": "bakery-almond-croissant.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/f2d8231f-1206-4bdb-9311-56882463f2ce/bakery-almond-croissant.webp",
+  "size": 18286,
+  "url": "/__l5e/assets-v1/f2d8231f-1206-4bdb-9311-56882463f2ce/bakery-almond-croissant.webp",
+  "version": 1
 }

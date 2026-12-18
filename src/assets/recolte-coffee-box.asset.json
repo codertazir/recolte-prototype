@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "c5be63f0-f020-4b73-b5fa-8119131dac4d",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/c5be63f0-f020-4b73-b5fa-8119131dac4d/recolte-coffee-box.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/c5be63f0-f020-4b73-b5fa-8119131dac4d/recolte-coffee-box.webp",
-  "original_filename": "recolte-coffee-box.webp",
-  "size": 15434,
   "content_type": "image/webp",
-  "created_at": "2026-12-12T11:22:32Z"
+  "created_at": "2026-12-12T11:22:32Z",
+  "original_filename": "recolte-coffee-box.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/c5be63f0-f020-4b73-b5fa-8119131dac4d/recolte-coffee-box.webp",
+  "size": 15434,
+  "url": "/__l5e/assets-v1/c5be63f0-f020-4b73-b5fa-8119131dac4d/recolte-coffee-box.webp",
+  "version": 1
 }

@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "9c79b372-6cc5-4df9-9818-765a27c8c439",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/9c79b372-6cc5-4df9-9818-765a27c8c439/gatherings-recolte-cake.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/9c79b372-6cc5-4df9-9818-765a27c8c439/gatherings-recolte-cake.webp",
-  "original_filename": "gatherings-recolte-cake.webp",
-  "size": 31668,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:03:03Z"
+  "created_at": "2026-12-13T14:03:03Z",
+  "original_filename": "gatherings-recolte-cake.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/9c79b372-6cc5-4df9-9818-765a27c8c439/gatherings-recolte-cake.webp",
+  "size": 31668,
+  "url": "/__l5e/assets-v1/9c79b372-6cc5-4df9-9818-765a27c8c439/gatherings-recolte-cake.webp",
+  "version": 1
 }

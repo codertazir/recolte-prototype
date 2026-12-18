@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "73e897a5-cf26-4b55-a901-2a1e2affc8e2",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/73e897a5-cf26-4b55-a901-2a1e2affc8e2/cold-drinks-spanish-latte.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/73e897a5-cf26-4b55-a901-2a1e2affc8e2/cold-drinks-spanish-latte.webp",
-  "original_filename": "cold-drinks-spanish-latte.webp",
-  "size": 6784,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:02:57Z"
+  "created_at": "2026-12-13T14:02:57Z",
+  "original_filename": "cold-drinks-spanish-latte.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/73e897a5-cf26-4b55-a901-2a1e2affc8e2/cold-drinks-spanish-latte.webp",
+  "size": 6784,
+  "url": "/__l5e/assets-v1/73e897a5-cf26-4b55-a901-2a1e2affc8e2/cold-drinks-spanish-latte.webp",
+  "version": 1
 }

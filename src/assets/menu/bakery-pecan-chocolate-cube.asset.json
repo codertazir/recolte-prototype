@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "6e6cfc82-b8c1-4e72-bf68-ae86677623db",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/6e6cfc82-b8c1-4e72-bf68-ae86677623db/bakery-pecan-chocolate-cube.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/6e6cfc82-b8c1-4e72-bf68-ae86677623db/bakery-pecan-chocolate-cube.webp",
-  "original_filename": "bakery-pecan-chocolate-cube.webp",
-  "size": 15660,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:03:01Z"
+  "created_at": "2026-12-13T14:03:01Z",
+  "original_filename": "bakery-pecan-chocolate-cube.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/6e6cfc82-b8c1-4e72-bf68-ae86677623db/bakery-pecan-chocolate-cube.webp",
+  "size": 15660,
+  "url": "/__l5e/assets-v1/6e6cfc82-b8c1-4e72-bf68-ae86677623db/bakery-pecan-chocolate-cube.webp",
+  "version": 1
 }

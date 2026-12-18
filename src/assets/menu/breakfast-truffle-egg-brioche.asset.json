@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "20e91608-6de3-4307-be3e-22dbd6163b57",
-  "project_id": "3ae6a445-78d2-4548-8aad-fa1610d8d8ea",
-  "url": "/__l5e/assets-v1/20e91608-6de3-4307-be3e-22dbd6163b57/breakfast-truffle-egg-brioche.webp",
-  "r2_key": "a/v1/3ae6a445-78d2-4548-8aad-fa1610d8d8ea/20e91608-6de3-4307-be3e-22dbd6163b57/breakfast-truffle-egg-brioche.webp",
-  "original_filename": "breakfast-truffle-egg-brioche.webp",
-  "size": 13236,
   "content_type": "image/webp",
-  "created_at": "2026-12-13T14:03:02Z"
+  "created_at": "2026-12-13T14:03:02Z",
+  "original_filename": "breakfast-truffle-egg-brioche.webp",
+  "project_id": "9fad08de-8610-4f5b-89f4-ef5b3b30b5d6",
+  "r2_key": "a/v1/9fad08de-8610-4f5b-89f4-ef5b3b30b5d6/20e91608-6de3-4307-be3e-22dbd6163b57/breakfast-truffle-egg-brioche.webp",
+  "size": 13236,
+  "url": "/__l5e/assets-v1/20e91608-6de3-4307-be3e-22dbd6163b57/breakfast-truffle-egg-brioche.webp",
+  "version": 1
 }
