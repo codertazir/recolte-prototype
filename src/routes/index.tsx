@@ -196,7 +196,7 @@ function Index() {
               <span />
               <span />
             </div>
-            <div className="absolute inset-x-0 -bottom-2 flex justify-center">
+            <div className="absolute inset-x-0 -bottom-6 flex justify-center">
               <Link
                 to="/menu"
                 search={search}
